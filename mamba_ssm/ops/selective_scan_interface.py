@@ -6,14 +6,10 @@ from mamba_ssm.utils.torch import custom_bwd, custom_fwd
 
 from einops import rearrange, repeat
 
-try:
-    from causal_conv1d import causal_conv1d_fn
-    from causal_conv1d.cpp_functions import causal_conv1d_fwd_function, causal_conv1d_bwd_function, causal_conv1d_update_function
-except ImportError:
-    causal_conv1d_fn = None
-    causal_conv1d_fwd_function = None
-    causal_conv1d_bwd_function = None
-    causal_conv1d_update_function = None
+from mamba_ssm.ops.causal_conv1d_compat import (
+    causal_conv1d_fn, causal_conv1d_fwd_function,
+    causal_conv1d_bwd_function, causal_conv1d_update_function,
+)
 
 from mamba_ssm.ops.triton.layer_norm import _layer_norm_fwd
 
